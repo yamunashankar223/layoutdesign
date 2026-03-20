@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BluePeak Interiors</title>
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: black;
+        }
+
+        .page-wrapper {
+            max-width: 1500px;
+            margin: auto;
+            background: #f5f5f5;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: white;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-img {
+            height: 100px;
+
+        }
+
+        .logo-area h2 {
+            font-size: 20px;
+            color: #003366;
+        }
+
+        .logo-area span {
+            font-size: 12px;
+            color: #777;
+        }
+
+        .menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 25px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .menu a:hover {
+            color: #ff6600;
+        }
+
+        .cta-btn {
+            background: #ff6600;
+            color: white;
+            padding: 10px 18px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #e65c00;
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        #menu-toggle {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .menu {
+                display: none;
+                flex-direction: column;
+                background: white;
+                position: absolute;
+                top: 60px;
+                left: 20px;
+                padding: 15px;
+                box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            }
+
+            #menu-toggle:checked~.menu {
+                display: flex;
+            }
+
+            .hamburger {
+                display: block;
+            }
+        }
+
+
+        /* HERO SECTION */
+        .hero {
+            width: 100%;
+            height: 30vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            margin-top: 70px;
+            background: url('Construction Website/logo2.png') no-repeat center/cover;
+            /* offset for fixed navbar */
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('Construction Website/logo2.png') no-repeat center/cover;
+
+            z-index: -1;
+        }
+
+
+
+        /* HERO TEXT */
+        .hero-text {
+            width: 100%;
+            /* full width across hero */
+            max-width: 700px;
+            /* limit so text doesn’t stretch too wide */
+            margin: 0 auto;
+            /* centers the block itself */
+            color: yellow;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            /* centers text inside */
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            margin-top: 20px;
+            font-size: 18px;
+            max-width: 450px;
+            /* keeps paragraph neat */
+            margin-left: auto;
+            /* centers paragraph */
+            margin-right: auto;
+            color: white;
+        }
+
+        /* hide radio buttons */
+        input {
+            display: none;
+        }
+
+        /* buttons */
+
+        /* buttons container */
+        .buttons {
+            display: flex;
+            /* enables flexbox */
+            justify-content: center;
+            /* centers horizontally */
+            align-items: center;
+            /* centers vertically if needed */
+            margin-top: 20px;
+            /* spacing above */
+        }
+
+        /* individual buttons */
+        .buttons label {
+            padding: 10px 20px;
+            background: black;
+            color: white;
+            margin: 5px;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        /* hover effect */
+
+        .buttons label:hover {
+            background: orange;
+        }
+
+        /* active button effect */
+
+        #all:checked~.buttons label[for="all"],
+        #residential:checked~.buttons label[for="residential"],
+        #commercial:checked~.buttons label[for="commercial"],
+        #interior:checked~.buttons label[for="interior"],
+        #renovation:checked~.buttons label[for="renovation"] {
+            background: orange;
+        }
+
+        /* gallery */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 80%;
+            margin: 30px auto;
+        }
+
+        /* images */
+
+        .box {
+            width: 100%;
+            height: auto;
+            /* natural height */
+            max-height: 400px;
+            /* optional limit */
+            object-fit: cover;
+        }
+
+
+        /* hide images smoothly */
+
+        .hide {
+            opacity: 0;
+            transform: scale(0.5);
+            pointer-events: none;
+        }
+
+        /* residential filter */
+
+        #residential:checked~.gallery .commercial,
+        #residential:checked~.gallery .interior,
+        #residential:checked~.gallery .renovation {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        /* commercial filter */
+
+        #commercial:checked~.gallery .residential,
+        #commercial:checked~.gallery .interior,
+        #commercial:checked~.gallery .renovation {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        /* interior filter */
+
+        #interior:checked~.gallery .residential,
+        #interior:checked~.gallery .commercial,
+        #interior:checked~.gallery .renovation {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        /* renovation filter */
+
+        #renovation:checked~.gallery .residential,
+        #renovation:checked~.gallery .commercial,
+        #renovation:checked~.gallery .interior {
+            opacity: 0;
+            transform: scale(0.5);
+        }
+
+        /* Banner Section */
+        .promo-banner {
+            width: 100%;
+            padding: 80px 20px;
+            background: url('Construction Website/hero2.png') no-repeat center/cover;
+            /* replace with your image */
+            position: relative;
+            color: white;
+        }
+
+        /* Dark overlay */
+        .promo-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(2px);
+        }
+
+        .banner-content {
+            position: relative;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .banner-content h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .banner-content p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* Yellow Button */
+        .yellow-btn {
+            background: #ffd700;
+            color: #0a2a4d;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s ease;
+        }
+
+        .yellow-btn:hover {
+            background: #e6c200;
+            transform: translateY(-2px);
+        }
+
+        /* Badges */
+        .badge-row {
+            margin-top: 25px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .banner-content h1 {
+                font-size: 32px;
+            }
+
+            .banner-content p {
+                font-size: 16px;
+            }
+
+            .badge-row {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .banner-content h1 {
+                font-size: 26px;
+            }
+
+            .yellow-btn {
+                font-size: 16px;
+                padding: 12px 22px;
+            }
+        }
+
+        /* Footer Base */
+        .footer {
+            background: #0a2a4d;
+            color: white;
+            padding: 60px 20px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+
+        /* Logo Column */
+        .footer-brand {
+            text-align: center;
+            /* center everything in logo column */
+        }
+
+        .footer-logo-img {
+            height: 180px;
+            /* make logo big */
+            width: auto;
+            /* keep proportions */
+            display: block;
+            margin: 0 auto 15px;
+            /* center and add spacing below */
+        }
+
+        .tagline {
+            font-size: 16px;
+            margin: 5px 0 15px;
+            color: #ddd;
+        }
+
+        .footer-desc {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #ccc;
+        }
+
+        /* Headings */
+        .footer-col h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        /* Lists */
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin-right: 50px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .footer-col ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: #ffd700;
+        }
+
+        /* Contact */
+        .footer-col p {
+            font-size: 15px;
+            margin-bottom: 10px;
+            color: #ddd;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-col {
+                margin-bottom: 20px;
+            }
+
+            .footer-logo-img {
+                height: 120px;
+                /* smaller logo on mobile */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-wrapper">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="logo-area">
+                <img src="Construction Website/logoh.png" alt="BluePeak Logo" class="logo-img">
+
+            </div>
+
+            <input type="checkbox" id="menu-toggle">
+            <label for="menu-toggle" class="hamburger">☰</label>
+            <div class="menu">
+                <a href="indexhome.html" class="active">Home</a>
+                <a href="service.html">Service</a>
+                <a href="project.html">Project</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+
+
+            </div>
+            <a href="#" class="cta-btn">Free Consultation →</a>
+        </nav>
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <h1>Build Your Future with Confidence</h1>
+                <p>Premium construction materials with guaranteed quality checks, price protection, and 24/7 project
+                    tracking.</p>
+            </div>
+
+        </section>
+        <!-- radio buttons -->
+        <section>
+
+
+            <input type="radio" name="filter" id="all" checked>
+            <input type="radio" name="filter" id="residential">
+            <input type="radio" name="filter" id="commercial">
+            <input type="radio" name="filter" id="interior">
+            <input type="radio" name="filter" id="renovation">
+
+            <!-- buttons -->
+
+            <div class="buttons">
+                <label for="all">All</label>
+                <label for="residential">Residential</label>
+                <label for="commercial">Commercial</label>
+                <label for="interior">Interior</label>
+                <label for="renovation">Renovation</label>
+            </div>
+
+
+            <!-- images -->
+
+            <div class="gallery">
+
+                <img src="Construction Website/proj1.png" class="box residential">
+                <img src=" Construction Website/proj6.png" class="box commercial">
+                <img src="Construction Website/proj5.png" class="box interior">
+                <img src="Construction Website/proj4.png" class="box renovation">
+                <img src="Construction Website/project5.png" class="box residential">
+                <img src="Construction Website/proj4.png" class="box commercial">
+
+            </div>
+        </section>
+        <section class="promo-banner">
+            <div class="banner-content">
+                <h1>Ready to Build with Confidence?</h1>
+                <p>
+                    Partner with BluePeak Infra & Constructions and experience structured planning,
+                    quality execution, and timely delivery.
+                </p>
+
+                <button class="yellow-btn">Book Free Consultation Today</button>
+
+                <div class="badge-row">
+                    <span>● ISO Certified</span>
+                    <span>● Quality Assured</span>
+                    <span>● Trusted Partner</span>
+                </div>
+            </div>
+        </section>
+
+        <!------<section class="promo-banner">
+            <div class="banner-content">
+                <img src="Construction Website/c6.png" alt="Construction site">
+                <h1>Ready to Transform Your Construction Project?</h1>
+
+                <p>
+                    Join hundreds of successful projects built with premium materials, expert guidance,
+                    and unmatched reliability. Get started in minutes with our streamlined process.
+                </p>
+
+                <button class="yellow-btn">
+                    View Details →
+                </button>
+
+                <div class="badge-row">
+                    <span>● ISO Certified</span>
+                    <span>● Quality Assured</span>
+                    <span>● Trusted Partner</span>
+                </div>
+            </div>
+        </section>----->
+
+        <!-- FOOTER -->
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-container">
+
+                <!-- Column 1: Logo + About -->
+                <div class="footer-col footer-brand">
+                    <div class="footer-img">
+                        <img src="Construction Website/logoh.png" alt="BluePeak Logo" class="footer-logo-img">
+                    </div>
+                    <p class="tagline">Design • Build • Deliver</p>
+                    <p class="footer-desc">
+                        Premium construction materials with guaranteed quality, price protection,
+                        and 24/7 support for your projects.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Projects</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Our Services -->
+                <div class="footer-col">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li>Residential Construction</li>
+                        <li>Commercial Construction</li>
+                        <li>Maintenance Services</li>
+                        <li>Interior Planning & Designing</li>
+                        <li>Renovation & Remodeling</li>
+                        <li>Architectural Plans & Approvals</li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Contact -->
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p>123 Construction Ave,<br>Building District, City 12345</p>
+                    <p>📞 +91-1234567890</p>
+                    <p>📧 info@supportconstruction.com</p>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>
